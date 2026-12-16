@@ -38,6 +38,10 @@ interface EditSongPageProps {
   songId?: string;
 }
 
+// The link inputs are always registered and read "" from the DOM: an undefined default would
+// make a saved song look modified again as soon as the form is reset to it.
+const EMPTY_LINKS = { youtube: "", spotify: "", deezer: "" };
+
 const defaultValues: SongFormValues = {
   title: "",
   artist: "",
@@ -50,7 +54,7 @@ const defaultValues: SongFormValues = {
   tags: [],
   notes: "",
   techNotes: "",
-  links: undefined,
+  links: EMPTY_LINKS,
   attachments: undefined,
   patches: undefined,
   content: "",
@@ -161,7 +165,7 @@ export function EditSongPage({ songId }: EditSongPageProps) {
         tags: existing.tags,
         notes: existing.notes ?? "",
         techNotes: existing.techNotes ?? "",
-        links: existing.links,
+        links: { ...EMPTY_LINKS, ...existing.links },
         attachments: existing.attachments,
         patches: existing.patches,
         content: existing.content,
