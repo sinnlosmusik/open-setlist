@@ -2,6 +2,7 @@ import type { Song } from "@db";
 import { useDb } from "@db/provider";
 import { formatKey } from "@domain/chords/notation";
 import type { ChartImportSummary as ImportSummary } from "@domain/import/chart-import";
+import { webUrl } from "@domain/links";
 import { MUSICAL_KEY_LIST } from "@domain/music";
 import { useActiveProfileId } from "@domain/profiles";
 import {
@@ -24,6 +25,7 @@ import { useTranslation } from "react-i18next";
 import { Router } from "../../router";
 import { Badge } from "../design-system/components/card";
 import { DataTable } from "../design-system/components/data-table";
+import { YouTubeIcon } from "../design-system/components/icons";
 import { SongStatusDot } from "../shared/components/song-status-dot";
 import { WhatsNewCard } from "../shared/components/whats-new-card";
 import { useMyNotes } from "../shared/hooks/use-my-notes";
@@ -264,6 +266,28 @@ export function CatalogPage() {
         quickFilter: true,
         disableRowLink: (song) => song.tags.length > 0,
       },
+    }) as ColumnDef<Song, unknown>,
+    col.display({
+      id: "youtube",
+      header: t("catalog.colYoutube"),
+      size: 70,
+      cell: (info) => {
+        const song = info.row.original;
+        const href = webUrl(song.links?.youtube);
+        return href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("catalog.openYoutube", { title: song.title })}
+            title={t("catalog.openYoutube", { title: song.title })}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-bg-hover"
+          >
+            <YouTubeIcon className="h-4 w-auto" />
+          </a>
+        ) : null;
+      },
+      meta: { disableRowLink: true, className: "hidden !px-1 !py-0 md:table-cell" },
     }) as ColumnDef<Song, unknown>,
     col.display({
       id: "edit",

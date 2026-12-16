@@ -129,6 +129,14 @@ No component library. No backend. Everything runs in the browser.
 
 See [`CLAUDE.md`](CLAUDE.md) for coding conventions, file organization rules, and architectural decisions.
 
+## FORK INFO
+
+This Version added support for 
+ - "start_of_abc" including transpose 
+ - added youtube icon column on songs
+ - fixed isDirty Bug in Edit Song / Save 
+
+
 ## License
 
 MIT

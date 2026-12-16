@@ -56,6 +56,8 @@
     "colKey": "Key",
     "colBpm": "BPM",
     "colTags": "Tags",
+    "colYoutube": "YouTube",
+    "openYoutube": "Open the YouTube video of {{title}}",
     "select": "Select",
     "selectSong": "Select {{title}}",
     "selectAllShown": "Select all songs shown",

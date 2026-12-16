@@ -56,6 +56,8 @@
     "colKey": "Tonalité",
     "colBpm": "BPM",
     "colTags": "Tags",
+    "colYoutube": "YouTube",
+    "openYoutube": "Ouvrir la vidéo YouTube de {{title}}",
     "select": "Sélectionner",
     "selectSong": "Sélectionner {{title}}",
     "selectAllShown": "Sélectionner toutes les chansons affichées",
