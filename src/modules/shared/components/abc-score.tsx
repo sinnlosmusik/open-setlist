@@ -4,11 +4,13 @@ import { useTranslation } from "react-i18next";
 interface AbcScoreProps {
   /** ABC notation, as written in the `{start_of_abc}` section. */
   source: string;
+  /** Semitones, applied to the notes, chord symbols and key of the tune. */
+  transposition?: number;
   className?: string;
 }
 
 /** Engraves ABC notation as SVG. abcjs is loaded on demand: most songs have no ABC. */
-export function AbcScore({ source, className }: AbcScoreProps) {
+export function AbcScore({ source, transposition = 0, className }: AbcScoreProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -24,6 +26,7 @@ export function AbcScore({ source, className }: AbcScoreProps) {
         const [tune] = abcjs.renderAbc(target, source, {
           responsive: "resize",
           add_classes: true,
+          visualTranspose: transposition,
         });
         // A tune without a single line of music is unreadable ABC: show it as written
         if (!tune || tune.lines.length === 0) setFailed(true);
@@ -35,7 +38,7 @@ export function AbcScore({ source, className }: AbcScoreProps) {
       cancelled = true;
       target.replaceChildren();
     };
-  }, [source]);
+  }, [source, transposition]);
 
   return (
     <>

@@ -209,7 +209,7 @@ function SectionView({
         <div className={SECTION_HEADER_CLASS}>{section.type}</div>
       )}
       {section.renderMode === "abc" ? (
-        <AbcScore source={abcSource(section)} className="text-text" />
+        <AbcScore source={abcSource(section)} transposition={transposition} className="text-text" />
       ) : (
         section.lines.map((line, li) => (
           <SongLineView

@@ -35,8 +35,13 @@ export function PrintChart({ chart, transposition = 0 }: PrintChartProps) {
   return (
     <div className="flex flex-col gap-[0.6em]">
       {chart.sections.map((section, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: sections are static parsed output
-        <PrintSection key={i} section={section} chordLabel={chordLabel} />
+        <PrintSection
+          // biome-ignore lint/suspicious/noArrayIndexKey: sections are static parsed output
+          key={i}
+          section={section}
+          chordLabel={chordLabel}
+          transposition={transposition}
+        />
       ))}
     </div>
   );
@@ -44,7 +49,15 @@ export function PrintChart({ chart, transposition = 0 }: PrintChartProps) {
 
 const SECTION_LABEL_CLASS = "text-[0.8em] font-bold uppercase tracking-wider text-text-muted";
 
-function PrintSection({ section, chordLabel }: { section: Section; chordLabel: ChordLabel }) {
+function PrintSection({
+  section,
+  chordLabel,
+  transposition,
+}: {
+  section: Section;
+  chordLabel: ChordLabel;
+  transposition: number;
+}) {
   // A standalone chorus recall prints its own label
   const recallOnly = section.lines.every((l) => l.kind === "chorus-recall");
   const label = section.label ?? (section.type === "custom" ? undefined : section.type);
@@ -60,7 +73,7 @@ function PrintSection({ section, chordLabel }: { section: Section; chordLabel: C
     >
       {!recallOnly && label && <h3 className={SECTION_LABEL_CLASS}>{label}</h3>}
       {section.renderMode === "abc" ? (
-        <AbcScore source={abcSource(section)} />
+        <AbcScore source={abcSource(section)} transposition={transposition} />
       ) : (
         <Lines lines={section.lines} chordLabel={chordLabel} mono={mono} />
       )}

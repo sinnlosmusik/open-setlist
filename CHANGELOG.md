@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Sheet music
-- `{start_of_abc}` … `{end_of_abc}` sections hold ABC notation, engraved as sheet music on stage and in print.
+- `{start_of_abc}` … `{end_of_abc}` sections hold ABC notation, engraved as sheet music on stage and in print, transposed with the song.
 - Attach PDFs or images to a song (editor → Sheet music). A file can be tied to one instrument: on stage that musician gets it by default, the others keep the chart.
 - On stage, ⋮ → View switches between the chart and each sheet; the choice is remembered per song on the device. Pages scroll like a chart, so pedals and auto-scroll work unchanged.
 - Sheet music travels with GitHub sync (15 MB per file). Google Drive sync carries the songs only for now.

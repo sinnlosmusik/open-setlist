@@ -251,7 +251,7 @@ The parser assigns render mode by environment name:
 
 ### ABC notation
 
-`{start_of_abc: Melody}` … `{end_of_abc}` holds [ABC notation](https://abcnotation.com), engraved as sheet music with [abcjs](https://www.abcjs.net/) (loaded on demand, and precached for offline use). Lines are kept verbatim, so ABC's own brackets (`[K:G]`, `[CEG]`) and braces are never read as chords or directives. Shown in the performance view and in print; if abcjs finds no music in the text, the source is shown as-is. `for=<instrument>` works as on any section. Not transposed with the song.
+`{start_of_abc: Melody}` … `{end_of_abc}` holds [ABC notation](https://abcnotation.com), engraved as sheet music with [abcjs](https://www.abcjs.net/) (loaded on demand, and precached for offline use). Lines are kept verbatim, so ABC's own brackets (`[K:G]`, `[CEG]`) and braces are never read as chords or directives. Shown in the performance view and in print; if abcjs finds no music in the text, the source is shown as-is. `for=<instrument>` works as on any section. It follows the song's transposition (and a transposing instrument's written pitch): notes, key and quoted chord symbols are shifted for display, the stored text is untouched.
 
 ### Custom / unknown environments
 
