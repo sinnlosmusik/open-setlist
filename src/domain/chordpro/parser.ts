@@ -5,7 +5,7 @@
  * Backward-compatible: any valid ChordPro file should parse.
  *
  * Key concepts:
- * - Render mode: how a section displays (lyrics, monospace, prose)
+ * - Render mode: how a section displays (lyrics, monospace, prose, abc)
  * - Layer: visibility filtering (core, band, instrument)
  * - `for` attribute: scopes a section to a specific instrument
  * - Comment directives become inline comment lines; the first one before any
@@ -19,7 +19,7 @@ import { type ChordDefinition, parseChordDefinition } from "./chord-definitions"
 
 export type { ChordDefinition } from "./chord-definitions";
 
-export type RenderMode = "lyrics" | "monospace" | "prose";
+export type RenderMode = "lyrics" | "monospace" | "prose" | "abc";
 export type Layer = "core" | "band" | "instrument";
 
 export interface ChordProSong {
@@ -214,6 +214,8 @@ function getRenderMode(type: string): RenderMode {
       return "lyrics";
     case "tab":
       return "monospace";
+    case "abc":
+      return "abc";
     default:
       return "prose";
   }
@@ -329,6 +331,16 @@ function parseLyric(
   });
   return { line: segments.length > 0 ? { kind: "lyric", segments } : null, highlightOn: on };
 }
+
+/** ABC notation of a section, as written (one lyric segment per source line). */
+export function abcSource(section: Section): string {
+  return section.lines
+    .map((line) => (line.kind === "lyric" ? line.segments.map((s) => s.text).join("") : ""))
+    .join("\n")
+    .trim();
+}
+
+const END_OF_ABC_RE = /^(.*?)\s*\{end_of_abc\}$/i;
 
 export function parse(source: string): ChordProSong {
   const lines = source.split("\n");
@@ -501,6 +513,18 @@ export function parse(source: string): ChordProSong {
 
   for (const raw of lines) {
     const line = raw.trim();
+
+    // ABC notation is kept verbatim: its brackets and braces are not chords or directives
+    if (currentSection?.renderMode === "abc") {
+      const ending = raw.trimEnd().match(END_OF_ABC_RE);
+      const content = ending ? ending[1] : raw.trimEnd();
+      if (content.trim() !== "" || !ending) {
+        currentSection.lines.push({ kind: "lyric", segments: [{ text: content }] });
+      }
+      if (ending) closeSection();
+      continue;
+    }
+
     if (line === "") {
       if (currentSection) {
         currentSection.lines.push({ kind: "lyric", segments: [{ text: "" }] });

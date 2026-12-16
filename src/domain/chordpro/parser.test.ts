@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parse, type Segment, type SongLine } from "./parser";
+import { abcSource, parse, type Segment, type SongLine } from "./parser";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -162,6 +162,25 @@ describe("Heuristic: custom environments", () => {
     expect(s[0].type).toBe("solo");
     expect(s[0].label).toBe("Guitar Solo");
     expect(s[0].instrument).toBe("guitar");
+  });
+});
+
+describe("ABC notation environment", () => {
+  it("keeps the ABC lines verbatim, without extracting chords or directives", () => {
+    const s = sections("{start_of_abc: Melody}\nX:1\nK:G\n[CEG] {gg} | [K:D] abc\n{end_of_abc}");
+    expect(s).toHaveLength(1);
+    expect(s[0].type).toBe("abc");
+    expect(s[0].label).toBe("Melody");
+    expect(s[0].renderMode).toBe("abc");
+    expect(abcSource(s[0])).toBe("X:1\nK:G\n[CEG] {gg} | [K:D] abc");
+  });
+
+  it("closes on an end_of_abc that follows the last line", () => {
+    const s = sections(
+      "{soc}\n[Am]la\n{eoc}\n{start_of_abc}\nK:C\nCDEF {end_of_abc}\n{sov}\n[G]hey\n{eov}",
+    );
+    expect(s.map((sec) => sec.type)).toEqual(["chorus", "abc", "verse"]);
+    expect(abcSource(s[1])).toBe("K:C\nCDEF");
   });
 });
 

@@ -134,7 +134,12 @@ export function filterSong(song: ChordProSong, view: PartView): ChordProSong {
         } else if (line.kind === "chorus-recall") {
           const chorus = line.chorus ? (filterSection(line.chorus) ?? undefined) : undefined;
           lines.push(chorus === line.chorus ? line : { ...line, chorus });
-        } else if (view.showChords || section.renderMode === "monospace" || isBlankLyric(line)) {
+        } else if (
+          view.showChords ||
+          section.renderMode === "monospace" ||
+          section.renderMode === "abc" ||
+          isBlankLyric(line)
+        ) {
           lines.push(line);
         } else {
           const stripped = stripChords(line);

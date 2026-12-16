@@ -118,6 +118,7 @@ export function analyzeSong(song: Song): QualityReport {
   // ── Chords (30 pts) ──
 
   const allLines = sections
+    .filter((s) => s.renderMode !== "abc")
     .flatMap((s) => s.lines)
     .filter((l): l is LyricLine => l.kind === "lyric");
   const nonEmptyLines = allLines.filter((l) => l.segments.some((s) => s.text.trim() || s.chord));

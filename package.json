@@ -20,6 +20,7 @@
     "@hookform/resolvers": "^5.2.2",
     "@swan-io/chicane": "^3.0.0",
     "@tanstack/react-table": "^8.21.3",
+    "abcjs": "^6.7.3",
     "dexie": "^4.0.0",
     "dexie-react-hooks": "^1.1.0",
     "i18next": "^25.8.11",

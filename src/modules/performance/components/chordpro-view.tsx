@@ -1,5 +1,6 @@
 import { hasChart } from "@domain/chordpro/has-chart";
 import {
+  abcSource,
   annotationText,
   type ChorusRecallLine,
   type CommentLine,
@@ -17,6 +18,7 @@ import { Link } from "@swan-io/chicane";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Router } from "../../../router";
+import { AbcScore } from "../../shared/components/abc-score";
 import { useNotation } from "../../shared/hooks/use-notation";
 
 export interface ChordTapInfo {
@@ -206,15 +208,19 @@ function SectionView({
       {!recallOnly && section.type !== "custom" && !section.label && (
         <div className={SECTION_HEADER_CLASS}>{section.type}</div>
       )}
-      {section.lines.map((line, li) => (
-        <SongLineView
-          // biome-ignore lint/suspicious/noArrayIndexKey: lines are static parsed output
-          key={li}
-          line={line}
-          transposition={transposition}
-          onChordTap={onChordTap}
-        />
-      ))}
+      {section.renderMode === "abc" ? (
+        <AbcScore source={abcSource(section)} className="text-text" />
+      ) : (
+        section.lines.map((line, li) => (
+          <SongLineView
+            // biome-ignore lint/suspicious/noArrayIndexKey: lines are static parsed output
+            key={li}
+            line={line}
+            transposition={transposition}
+            onChordTap={onChordTap}
+          />
+        ))
+      )}
     </div>
   );
 }

@@ -26,6 +26,7 @@ export function ChordProHelp() {
           <Code>{`{start_of_bridge} ... {end_of_bridge}`}</Code>
           <Code>{`{start_of_tab: Solo} ... {end_of_tab}`}</Code>
           <Code>{`{start_of_note: Arrangement} ... {end_of_note}`}</Code>
+          <Code>{`{start_of_abc: Melody} X:1 K:G |: GABc d2 :| {end_of_abc}`}</Code>
           <p className="mt-1 text-text-faint">
             {t("editor.help.shortForms")} <Mono>sov/eov</Mono>, <Mono>soc/eoc</Mono>,{" "}
             <Mono>sob/eob</Mono>, <Mono>sot/eot</Mono>

@@ -241,11 +241,17 @@ All accept an optional label and an optional `for` attribute.
 | **lyrics** | Proportional | Yes — `[chords]` extracted and rendered above text | Verse, chorus, bridge |
 | **monospace** | Fixed-width | No — content rendered as-is, spacing preserved | ASCII tab, drum notation |
 | **prose** | Proportional | No — plain text, no chord extraction | Playing notes, arrangement instructions |
+| **abc** | Engraved staff (SVG) | No — lines kept verbatim | Melodies, riffs, horn lines in ABC notation |
 
 The parser assigns render mode by environment name:
 - `verse`, `chorus`, `bridge` → `lyrics`
 - `tab` → `monospace`
+- `abc` → `abc`
 - Everything else (`note`, `sax`, `keys`, `drums`, custom names) → `prose`
+
+### ABC notation
+
+`{start_of_abc: Melody}` … `{end_of_abc}` holds [ABC notation](https://abcnotation.com), engraved as sheet music with [abcjs](https://www.abcjs.net/) (loaded on demand, and precached for offline use). Lines are kept verbatim, so ABC's own brackets (`[K:G]`, `[CEG]`) and braces are never read as chords or directives. Shown in the performance view and in print; if abcjs finds no music in the text, the source is shown as-is. `for=<instrument>` works as on any section. Not transposed with the song.
 
 ### Custom / unknown environments
 
@@ -261,7 +267,6 @@ The spec allows `{start_of_anything}` with arbitrary names. We handle these with
 | Environment | Why |
 |-------------|-----|
 | Grid (`sog`/`eog`) | Jazz chord grids are a significant feature. Worth adding post-MVP as a dedicated component. |
-| ABC (`start_of_abc`) | Requires external renderer (abc2svg). Out of scope. |
 | Lilypond (`start_of_ly`) | Requires external renderer. Out of scope. |
 | SVG (`start_of_svg`) | Niche. Could revisit for custom diagrams. |
 | Textblock (`start_of_textblock`) | Print-oriented. Not relevant for screen-first PWA. |
@@ -374,7 +379,7 @@ We should display:
 | Pango markup (`<b>`, `<i>`, `<span>`) | We control rendering via our own component tree. Inline HTML-like markup in ChordPro content adds complexity. If needed, we'd use our own annotation system. |
 | Conditional directives (`{comment-guitar: ...}`) | ChordPro's selector syntax postfixes the directive name. We use `for=<instrument>` instead — cleaner, works on any section or comment, and doesn't require per-directive parsing. |
 | Grid environment | Significant standalone feature. Post-MVP. |
-| Delegated environments (ABC, Lilypond, SVG) | Require external renderers. Out of scope. |
+| Delegated environments (Lilypond, SVG) | Require external renderers. Out of scope. |
 | All print/layout directives | Screen-first app. We handle layout ourselves. |
 | Font/size/color directives | Our theme system (CSS custom properties) handles this. |
 | Line continuation (`\`) | Adds parser complexity for near-zero real-world usage. |

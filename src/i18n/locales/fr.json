@@ -982,7 +982,8 @@
   "chordpro": {
     "setup": "Réglages",
     "chorus": "Refrain",
-    "repeat": "reprise"
+    "repeat": "reprise",
+    "abcScore": "Partition"
   },
   "a11y": {
     "openMenu": "Ouvrir le menu",

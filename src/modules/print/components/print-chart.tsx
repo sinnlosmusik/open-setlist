@@ -1,4 +1,5 @@
 import {
+  abcSource,
   annotationText,
   type ChordProSong,
   type CommentLine,
@@ -11,6 +12,7 @@ import {
 import { formatChord } from "@domain/chords/notation";
 import { transposeChord } from "@domain/chords/transpose";
 import { useTranslation } from "react-i18next";
+import { AbcScore } from "../../shared/components/abc-score";
 import { useNotation } from "../../shared/hooks/use-notation";
 
 // Lean, print-only ChordPro renderer: chords above lyrics, black on white,
@@ -57,7 +59,11 @@ function PrintSection({ section, chordLabel }: { section: Section; chordLabel: C
       ].join(" ")}
     >
       {!recallOnly && label && <h3 className={SECTION_LABEL_CLASS}>{label}</h3>}
-      <Lines lines={section.lines} chordLabel={chordLabel} mono={mono} />
+      {section.renderMode === "abc" ? (
+        <AbcScore source={abcSource(section)} />
+      ) : (
+        <Lines lines={section.lines} chordLabel={chordLabel} mono={mono} />
+      )}
     </section>
   );
 }
