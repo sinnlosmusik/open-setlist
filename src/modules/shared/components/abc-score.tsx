@@ -1,3 +1,4 @@
+import type { AbcTablature } from "@domain/abc-tablature";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,14 +7,19 @@ interface AbcScoreProps {
   source: string;
   /** Semitones, applied to the notes, chord symbols and key of the tune. */
   transposition?: number;
+  /** Draws a tablature staff under the notes. */
+  tablature?: AbcTablature | null;
   className?: string;
 }
 
 /** Engraves ABC notation as SVG. abcjs is loaded on demand: most songs have no ABC. */
-export function AbcScore({ source, transposition = 0, className }: AbcScoreProps) {
+export function AbcScore({ source, transposition = 0, tablature, className }: AbcScoreProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  // Primitives, so a new tablature object on each render does not redraw the score
+  const instrument = tablature?.instrument;
+  const capo = tablature?.capo;
 
   useEffect(() => {
     const target = ref.current;
@@ -27,6 +33,7 @@ export function AbcScore({ source, transposition = 0, className }: AbcScoreProps
           responsive: "resize",
           add_classes: true,
           visualTranspose: transposition,
+          tablature: instrument ? [{ instrument, capo }] : undefined,
         });
         // A tune without a single line of music is unreadable ABC: show it as written
         if (!tune || tune.lines.length === 0) setFailed(true);
@@ -38,7 +45,7 @@ export function AbcScore({ source, transposition = 0, className }: AbcScoreProps
       cancelled = true;
       target.replaceChildren();
     };
-  }, [source, transposition]);
+  }, [source, transposition, instrument, capo]);
 
   return (
     <>

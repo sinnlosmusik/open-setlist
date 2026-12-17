@@ -1,3 +1,4 @@
+import { abcTablature } from "@domain/abc-tablature";
 import {
   abcSource,
   annotationText,
@@ -10,7 +11,7 @@ import {
   type SongLine,
 } from "@domain/chordpro/parser";
 import { formatChord } from "@domain/chords/notation";
-import { transposeChord } from "@domain/chords/transpose";
+import { parseCapo, transposeChord } from "@domain/chords/transpose";
 import { useTranslation } from "react-i18next";
 import { AbcScore } from "../../shared/components/abc-score";
 import { useNotation } from "../../shared/hooks/use-notation";
@@ -41,6 +42,7 @@ export function PrintChart({ chart, transposition = 0 }: PrintChartProps) {
           section={section}
           chordLabel={chordLabel}
           transposition={transposition}
+          capo={parseCapo(chart.metadata.capo)}
         />
       ))}
     </div>
@@ -53,10 +55,12 @@ function PrintSection({
   section,
   chordLabel,
   transposition,
+  capo,
 }: {
   section: Section;
   chordLabel: ChordLabel;
   transposition: number;
+  capo?: number;
 }) {
   // A standalone chorus recall prints its own label
   const recallOnly = section.lines.every((l) => l.kind === "chorus-recall");
@@ -73,7 +77,11 @@ function PrintSection({
     >
       {!recallOnly && label && <h3 className={SECTION_LABEL_CLASS}>{label}</h3>}
       {section.renderMode === "abc" ? (
-        <AbcScore source={abcSource(section)} transposition={transposition} />
+        <AbcScore
+          source={abcSource(section)}
+          transposition={transposition}
+          tablature={abcTablature(section.instrument, capo)}
+        />
       ) : (
         <Lines lines={section.lines} chordLabel={chordLabel} mono={mono} />
       )}

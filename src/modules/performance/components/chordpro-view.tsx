@@ -1,3 +1,4 @@
+import { abcTablature } from "@domain/abc-tablature";
 import { hasChart } from "@domain/chordpro/has-chart";
 import {
   abcSource,
@@ -40,8 +41,12 @@ interface ChordProViewProps {
   onEditSong?: () => void;
 }
 
-/** Song key (for key-aware transposed spelling) and device notation, read by every chord. */
-const ChordDisplayContext = createContext<{ songKey?: string; notation: Notation }>({
+/** Song key (key-aware transposed spelling), capo (ABC tablature) and device notation. */
+const ChordDisplayContext = createContext<{
+  songKey?: string;
+  capo?: number;
+  notation: Notation;
+}>({
   notation: "english",
 });
 
@@ -49,10 +54,10 @@ export function ChordProView(props: ChordProViewProps) {
   const notation = useNotation();
   const metadata = useMemo(() => parse(props.content).metadata, [props.content]);
   const songKey = metadata.key;
-  const display = useMemo(() => ({ songKey, notation }), [songKey, notation]);
+  const capo = parseCapo(metadata.capo);
+  const display = useMemo(() => ({ songKey, capo, notation }), [songKey, capo, notation]);
   // Transposing parts see every chord (and its diagram) at their written pitch
-  const transposition =
-    (props.transposition ?? 0) + writtenPitchShift(props.partView, parseCapo(metadata.capo));
+  const transposition = (props.transposition ?? 0) + writtenPitchShift(props.partView, capo);
   return (
     <ChordDisplayContext value={display}>
       <ChordProBody {...props} transposition={transposition} />
@@ -189,6 +194,7 @@ function SectionView({
   transposition?: number;
   onChordTap?: (info: ChordTapInfo) => void;
 }) {
+  const { capo } = useContext(ChordDisplayContext);
   const bgClass =
     section.type === "verse"
       ? "bg-section-verse"
@@ -209,7 +215,12 @@ function SectionView({
         <div className={SECTION_HEADER_CLASS}>{section.type}</div>
       )}
       {section.renderMode === "abc" ? (
-        <AbcScore source={abcSource(section)} transposition={transposition} className="text-text" />
+        <AbcScore
+          source={abcSource(section)}
+          transposition={transposition}
+          tablature={abcTablature(section.instrument, capo)}
+          className="text-text"
+        />
       ) : (
         section.lines.map((line, li) => (
           <SongLineView

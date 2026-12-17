@@ -135,7 +135,30 @@ This Version added support for
  - "start_of_abc" including transpose 
  - added youtube icon column on songs
  - fixed isDirty Bug in Edit Song / Save 
+ - added abc -> tab support for guiter etc
 
+```
+{title: Tab Test}
+{key: G}
+{capo: 2}
+{start_of_verse}
+[G]la la
+{end_of_verse}
+{start_of_abc: Riff, for=guitar}
+X:1
+M:4/4
+L:1/8
+K:G
+GABc d2 B2 |]
+{end_of_abc}
+{start_of_abc: Lead, for=sax}
+X:1
+M:4/4
+L:1/8
+K:G
+GABc d2 B2 |]
+{end_of_abc}
+```
 
 ## License
 
