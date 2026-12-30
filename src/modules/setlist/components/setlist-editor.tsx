@@ -34,12 +34,14 @@ interface SetlistEditorProps {
 
 const UNDO_MS = 6000;
 
+// The text inputs are always registered and read "" from the DOM: an undefined value would
+// make a saved setlist look modified again as soon as the form is reset to it.
 const defaultValues: SetlistFormValues = {
   name: "",
-  date: undefined,
-  venue: undefined,
+  date: "",
+  venue: "",
   sets: [{ name: "Set 1", songIds: [] }],
-  notes: undefined,
+  notes: "",
   techNotes: undefined,
 };
 
@@ -82,10 +84,10 @@ export function SetlistEditor({ setlistId }: SetlistEditorProps) {
     if (existing) {
       reset({
         name: existing.name,
-        date: existing.date,
-        venue: existing.venue,
+        date: existing.date ?? "",
+        venue: existing.venue ?? "",
         sets: existing.sets.map((s) => ({ ...s })),
-        notes: existing.notes,
+        notes: existing.notes ?? "",
         expectedDuration: existing.expectedDuration,
         techNotes: existing.techNotes && { ...existing.techNotes },
       });
